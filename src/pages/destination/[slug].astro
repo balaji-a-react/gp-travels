@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { trips } from '../../data/trips';
+import type { GetStaticPaths } from 'astro';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  return trips.map(trip => ({
+    params: { slug: trip.slug },
+    props: { trip },
+  }));
+};
+
+const { trip } = Astro.props;
+---
+
+<BaseLayout title={`${trip.title} – GP Travels`} description={trip.description} image={trip.heroImage}>
+  <!-- Hero -->
+  <section class="parallax-hero relative pt-28 pb-20 md:pt-36 md:pb-28" style={`background-image: url('${trip.heroImage}');`}>
+    <div class="absolute inset-0 bg-gradient-to-t from-forest/80 via-forest/30 to-forest/20"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <a href="/destinations" class="inline-flex items-center gap-2 text-white/70 hover:text-white mb-6 text-sm transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        Back to Destinations
+      </a>
+      <div class="flex flex-wrap items-center gap-3 mb-4">
+        <span class="bg-gold text-forest text-xs font-semibold px-3 py-1 rounded-full">{trip.moodFilter}</span>
+        <span class="text-white/70 text-sm flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          {trip.location}
+        </span>
+      </div>
+      <h1 class="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">{trip.title}</h1>
+      <div class="flex flex-wrap items-center gap-6 text-white/80">
+        <span class="flex items-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          {trip.duration}
+        </span>
+        <span class="font-heading text-2xl font-bold text-gold">{trip.price}<span class="text-sm font-body font-normal text-white/60"> / person</span></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+      <!-- Main Content -->
+      <div class="lg:col-span-2 space-y-12">
+        <!-- Overview -->
+        <section>
+          <h2 class="font-heading text-2xl font-bold text-charcoal mb-4">Overview</h2>
+          <p class="text-charcoal-light leading-relaxed">{trip.description}</p>
+        </section>
+
+        <!-- Highlights -->
+        <section>
+          <h2 class="font-heading text-2xl font-bold text-charcoal mb-4">Trip Highlights</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {trip.highlights.map(h => (
+              <div class="flex items-start gap-3 bg-cream rounded-xl p-4">
+                <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                <span class="text-charcoal text-sm">{h}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- Itinerary -->
+        <section>
+          <h2 class="font-heading text-2xl font-bold text-charcoal mb-6">Day-by-Day Itinerary</h2>
+          <div class="space-y-4">
+            {trip.itinerary.map((item, i) => (
+              <div class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-gold">
+                <div class="flex items-start gap-4">
+                  <div class="bg-forest text-white text-xs font-bold px-3 py-1.5 rounded-lg shrink-0">
+                    {item.day}
+                  </div>
+                  <div>
+                    <h3 class="font-heading font-semibold text-charcoal mb-1">{item.title}</h3>
+                    <p class="text-charcoal-light text-sm leading-relaxed">{item.details}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- Inclusions & Exclusions -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+          <div>
+            <h2 class="font-heading text-xl font-bold text-charcoal mb-4">What's Included</h2>
+            <ul class="space-y-2">
+              {trip.inclusions.map(item => (
+                <li class="flex items-start gap-2 text-sm text-charcoal-light">
+                  <svg class="w-4 h-4 text-green-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 class="font-heading text-xl font-bold text-charcoal mb-4">What's Not Included</h2>
+            <ul class="space-y-2">
+              {trip.exclusions.map(item => (
+                <li class="flex items-start gap-2 text-sm text-charcoal-light">
+                  <svg class="w-4 h-4 text-red-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="lg:col-span-1">
+        <div class="sticky top-28 space-y-6">
+          <!-- Booking Card -->
+          <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
+            <div class="text-center mb-6">
+              <p class="text-charcoal-light text-sm">Starting from</p>
+              <p class="font-heading text-3xl font-bold text-forest">{trip.price}</p>
+              <p class="text-charcoal-light text-xs">per person</p>
+            </div>
+            <div class="space-y-3 mb-6 text-sm">
+              <div class="flex justify-between py-2 border-b border-gray-100">
+                <span class="text-charcoal-light">Duration</span>
+                <span class="font-medium text-charcoal">{trip.duration}</span>
+              </div>
+              <div class="flex justify-between py-2 border-b border-gray-100">
+                <span class="text-charcoal-light">Location</span>
+                <span class="font-medium text-charcoal">{trip.location}</span>
+              </div>
+              <div class="flex justify-between py-2 border-b border-gray-100">
+                <span class="text-charcoal-light">Category</span>
+                <span class="font-medium text-charcoal">{trip.moodFilter}</span>
+              </div>
+            </div>
+            <a
+              href={`https://wa.me/919876543210?text=Hi%20GP%20Travels!%20I'm%20interested%20in%20the%20${encodeURIComponent(trip.title)}%20package.%20Please%20share%20more%20details.`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block w-full bg-green-500 text-white text-center py-3 rounded-full font-semibold hover:bg-green-600 transition-colors mb-3"
+            >
+              <span class="inline-flex items-center gap-2">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+                Enquire on WhatsApp
+              </span>
+            </a>
+            <a href="/contact" class="block w-full bg-forest text-white text-center py-3 rounded-full font-semibold hover:bg-forest-light transition-colors">
+              Send Enquiry
+            </a>
+          </div>
+
+          <!-- Need Help -->
+          <div class="bg-cream rounded-2xl p-6 text-center">
+            <p class="font-heading font-semibold text-charcoal mb-2">Need Help Planning?</p>
+            <p class="text-charcoal-light text-sm mb-4">Our travel experts are just a message away. We'll customise this trip to your preferences.</p>
+            <a href="/contact" class="text-forest font-semibold text-sm hover:text-gold transition-colors">Contact Us &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

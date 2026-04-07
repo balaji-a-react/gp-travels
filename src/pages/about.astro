@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Icon } from 'astro-icon/components';
+
+const values = [
+  { title: 'Mood-First Travel', description: 'We don\'t sell destinations — we curate moods. Tell us how you want to feel, and we\'ll take you there.', icon: 'lucide:crosshair' },
+  { title: 'Five Decades of Trust', description: 'Since 1976, families across Tamil Nadu have trusted us with their most precious memories.', icon: 'lucide:handshake' },
+  { title: 'Authentic Experiences', description: 'No cookie-cutter itineraries. Every trip is designed for immersion, not just sightseeing.', icon: 'lucide:sparkles' },
+  { title: 'Local Expertise', description: 'From Theyyam festivals to Himalayan treks, our on-ground experts ensure you see the real side.', icon: 'lucide:globe' },
+];
+
+const milestones = [
+  { year: '1976', event: 'GP Travels founded in Tamil Nadu, India' },
+  { year: '1990s', event: 'Expanded to cover pan-India pilgrimage and cultural tours' },
+  { year: '2005', event: 'Launched Thennadu Holidays brand for curated South Indian experiences' },
+  { year: '2015', event: 'Introduced international trekking packages — Nepal, Kenya, Korea' },
+  { year: '2020', event: 'Pivoted to mood-based travel curation during the pandemic rethink' },
+  { year: '2024', event: 'Launched Agrotourism brand and expanded adventure camping offerings' },
+];
+---
+
+<BaseLayout title="About GP Travels – Our Story" description="Learn about GP Travels, a mood-based travel company from Tamil Nadu, India. Est. 1976 by Rajeev Gnanavel.">
+  <!-- Hero -->
+  <section class="parallax-hero relative pt-32 pb-20" style="background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1920&h=600&fit=crop');">
+    <div class="absolute inset-0 bg-gradient-to-b from-forest/50 to-forest/80"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-gold font-medium tracking-wider uppercase text-sm mb-3">Our Story</p>
+      <h1 class="font-heading text-4xl md:text-5xl font-bold text-white mb-4">About GP Travels</h1>
+      <p class="text-white/70 max-w-xl mx-auto">Five decades of crafting journeys that touch the soul.</p>
+    </div>
+  </section>
+
+  <!-- Story Section -->
+  <section class="py-20 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <p class="text-gold font-medium tracking-wider uppercase text-sm mb-3">Est. 1976</p>
+          <h2 class="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-6">We Don't Just Plan Trips. We Craft Moods.</h2>
+          <div class="space-y-4 text-charcoal-light leading-relaxed">
+            <p>
+              GP Travels was born in 1976 in the heartland of Tamil Nadu, with a simple belief: travel should be felt, not just seen. What started as a small family business arranging pilgrimage tours has grown into a full-spectrum travel company curating mood-based experiences across India and the world.
+            </p>
+            <p>
+              Under the vision of <strong class="text-charcoal">Rajeev Gnanavel</strong>, GP Travels evolved from traditional group tours to something deeper — the idea that every traveller has a mood they're chasing. Some want spiritual solace, others crave adventure. Some seek cultural immersion, while others need the quiet of an island escape.
+            </p>
+            <p>
+              Through our brands — <strong class="text-charcoal">Thennadu Holidays</strong> for curated South Indian experiences and our <strong class="text-charcoal">Agrotourism</strong> initiative for farm-to-trail adventures — we ensure every journey is authentic, sustainable, and unforgettable.
+            </p>
+          </div>
+        </div>
+        <div class="relative">
+          <img
+            src="https://images.unsplash.com/photo-1528127269322-539801943592?w=600&h=800&fit=crop"
+            alt="Travel experience"
+            class="rounded-2xl shadow-xl w-full object-cover aspect-[3/4]"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="absolute -bottom-6 -left-6 bg-forest text-white p-6 rounded-2xl shadow-lg max-w-[200px]">
+            <p class="font-heading text-3xl font-bold text-gold">50+</p>
+            <p class="text-sm text-white/80">Years of Crafting Unforgettable Journeys</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Mood-Based Travel -->
+  <section class="py-20 bg-forest-mist">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <p class="text-leaf font-medium tracking-wider uppercase text-sm mb-3">Our Philosophy</p>
+        <h2 class="font-heading text-3xl md:text-4xl font-bold text-forest">Why Mood-Based Travel?</h2>
+        <p class="text-charcoal-light mt-3 max-w-2xl mx-auto">
+          Traditional travel asks "where do you want to go?" We ask "how do you want to feel?" This simple shift transforms tourism into meaningful experiences.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {values.map(v => (
+          <div class="bg-white rounded-2xl p-6 text-center hover:shadow-lg transition-shadow border border-forest-subtle">
+            <Icon name={v.icon} class="w-10 h-10 text-leaf mb-4 mx-auto" />
+            <h3 class="font-heading text-lg font-semibold text-forest mb-2">{v.title}</h3>
+            <p class="text-charcoal-light text-sm leading-relaxed">{v.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="py-20 bg-forest">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <p class="text-gold font-medium tracking-wider uppercase text-sm mb-3">Our Journey</p>
+        <h2 class="font-heading text-3xl md:text-4xl font-bold text-white">Milestones</h2>
+      </div>
+      <div class="space-y-6">
+        {milestones.map(m => (
+          <div class="flex gap-6 items-start">
+            <div class="bg-gold text-forest font-bold text-sm px-4 py-2 rounded-lg shrink-0 min-w-[80px] text-center">
+              {m.year}
+            </div>
+            <div class="bg-white/10 rounded-xl p-4 flex-1">
+              <p class="text-white/90 text-sm">{m.event}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Team / Founder -->
+  <section class="py-20 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center">
+        <p class="text-gold font-medium tracking-wider uppercase text-sm mb-3">The Visionary</p>
+        <h2 class="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-8">Meet Rajeev Gnanavel</h2>
+        <div class="bg-white rounded-2xl p-8 shadow-sm">
+          <img
+            src="/rajeev-gnanavel.jpg"
+            alt="Rajeev Gnanavel"
+            class="w-24 h-24 rounded-full mx-auto mb-4 object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+          <h3 class="font-heading text-xl font-bold text-charcoal">Rajeev Gnanavel</h3>
+          <p class="text-gold text-sm mb-4">Founder & Lead Curator</p>
+          <p class="text-charcoal-light leading-relaxed max-w-xl mx-auto">
+            With roots in Tamil Nadu's rich travel culture and a passion for meaningful experiences, Rajeev has spent decades transforming how people think about travel. His philosophy is simple — every trip should leave you changed, not just rested. Through GP Travels, Thennadu Holidays, and the Agrotourism brand, he continues to innovate how India travels.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 bg-forest text-center">
+    <div class="max-w-2xl mx-auto px-4">
+      <h2 class="font-heading text-3xl font-bold text-white mb-4">Ready to Travel by Mood?</h2>
+      <p class="text-white/70 mb-8">Let us craft your next unforgettable experience.</p>
+      <a href="/contact" class="bg-gold text-forest px-8 py-3.5 font-semibold rounded-full hover:bg-gold-light transition-colors inline-block">
+        Get in Touch
+      </a>
+    </div>
+  </section>
+</BaseLayout>

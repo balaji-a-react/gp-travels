@@ -1,0 +1,43 @@
+---
+import type { Trip } from '../data/trips';
+
+interface Props {
+  trip: Trip;
+}
+
+const { trip } = Astro.props;
+---
+
+<a href={`/destination/${trip.slug}`} class="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-forest-subtle">
+  <div class="relative aspect-[4/3] overflow-hidden">
+    <img
+      src={trip.cardImage}
+      alt={trip.title}
+      class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+      loading="lazy"
+      decoding="async"
+    />
+    <div class="absolute top-3 left-3">
+      <span class="bg-forest text-white text-xs font-semibold px-3 py-1 rounded-full">{trip.moodFilter}</span>
+    </div>
+    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-forest/70 to-transparent p-4">
+      <p class="text-white/90 text-sm font-medium">{trip.location}</p>
+    </div>
+  </div>
+  <div class="p-5">
+    <h3 class="font-heading text-lg font-semibold text-charcoal group-hover:text-leaf transition-colors leading-tight mb-2">
+      {trip.title}
+    </h3>
+    <p class="text-charcoal-light text-sm line-clamp-2 mb-4">{trip.description}</p>
+    <div class="flex items-center justify-between">
+      <div>
+        <span class="text-leaf font-bold text-lg">{trip.price}</span>
+        <span class="text-charcoal-light text-xs block">per person</span>
+      </div>
+      <span class="text-leaf-light text-sm flex items-center gap-1">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        {trip.duration}
+      </span>
+    </div>
+  </div>
+</a>
