@@ -9,16 +9,16 @@ const currentPath = Astro.url.pathname;
 ---
 
 <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="site-header">
-  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-20">
+  <nav class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 sm:h-20">
       <!-- Logo -->
-      <a href="/" class="flex items-center gap-3">
-        <span class="text-2xl font-heading font-bold text-white drop-shadow-lg">GP Travels</span>
+      <a href="/" class="flex items-center gap-2 sm:gap-3">
+        <span class="text-xl sm:text-2xl font-heading font-bold text-white drop-shadow-lg">GP Travels</span>
         <span class="hidden sm:block text-xs text-leaf-light font-medium tracking-wider uppercase">Est. 1976</span>
       </a>
 
       <!-- Desktop Nav -->
-      <div class="hidden md:flex items-center gap-8">
+      <div class="hidden md:flex items-center gap-6 lg:gap-8">
         {navLinks.map(link => (
           <a
             href={link.href}
@@ -34,7 +34,7 @@ const currentPath = Astro.url.pathname;
         ))}
         <a
           href="/contact"
-          class="bg-gold text-forest px-5 py-2 text-sm font-semibold rounded-full hover:bg-gold-light transition-colors"
+          class="bg-gold text-forest px-5 py-2.5 text-sm font-semibold rounded-full hover:bg-gold-light transition-colors"
         >
           Enquire Now
         </a>
@@ -43,7 +43,7 @@ const currentPath = Astro.url.pathname;
       <!-- Mobile Menu Button -->
       <button
         id="mobile-menu-btn"
-        class="md:hidden text-white p-2"
+        class="md:hidden text-white p-2 min-w-[44px] min-h-[44px] flex items-center justify-center"
         aria-label="Toggle menu"
       >
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -53,13 +53,13 @@ const currentPath = Astro.url.pathname;
     </div>
 
     <!-- Mobile Nav -->
-    <div id="mobile-menu" class="hidden md:hidden pb-4">
-      <div class="flex flex-col gap-3">
+    <div id="mobile-menu" class="hidden md:hidden pb-4 bg-forest/95 backdrop-blur-md -mx-3 px-3 rounded-b-2xl">
+      <div class="flex flex-col gap-1">
         {navLinks.map(link => (
           <a
             href={link.href}
             class:list={[
-              'text-sm font-medium px-3 py-2 rounded-lg transition-colors',
+              'text-base font-medium px-4 py-3 rounded-xl transition-colors min-h-[44px] flex items-center',
               currentPath === link.href
                 ? 'text-gold bg-white/10'
                 : 'text-white/90 hover:text-gold hover:bg-white/5',
@@ -70,7 +70,7 @@ const currentPath = Astro.url.pathname;
         ))}
         <a
           href="/contact"
-          class="bg-gold text-forest px-5 py-2 text-sm font-semibold rounded-full text-center hover:bg-gold-light transition-colors mt-2"
+          class="bg-gold text-forest px-5 py-3 text-sm font-semibold rounded-full text-center hover:bg-gold-light transition-colors mt-2 min-h-[44px] flex items-center justify-center"
         >
           Enquire Now
         </a>

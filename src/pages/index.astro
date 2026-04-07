@@ -31,30 +31,30 @@ const stats = [
 ---
 
 <BaseLayout title="GP Travels – Mood Based Destinations to Experience">
-  <!-- Hero Section — lush green landscape -->
-  <section class="parallax-hero relative min-h-screen flex items-center justify-center" style="background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1920&h=1080&fit=crop');">
+  <!-- Hero Section -->
+  <section class="parallax-hero relative min-h-[70vh] sm:min-h-screen flex items-center justify-center" style="background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1920&h=1080&fit=crop');">
     <div class="absolute inset-0 bg-gradient-to-b from-forest/40 via-forest/30 to-forest/70"></div>
-    <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
-      <p class="text-gold font-medium tracking-[0.3em] uppercase text-sm mb-6">Since 1976</p>
-      <h1 class="font-heading text-4xl sm:text-5xl md:text-7xl font-bold text-white leading-tight mb-6">
+    <div class="relative z-10 text-center px-3 sm:px-4 max-w-4xl mx-auto pt-16 sm:pt-0">
+      <p class="text-gold font-medium tracking-[0.2em] sm:tracking-[0.3em] uppercase text-xs sm:text-sm mb-4 sm:mb-6">Since 1976</p>
+      <h1 class="font-heading text-3xl sm:text-5xl md:text-7xl font-bold text-white leading-tight mb-4 sm:mb-6">
         We offer mood based destinations to
         <span class="italic text-gold">experience</span>
       </h1>
-      <p class="text-white/80 text-lg md:text-xl max-w-2xl mx-auto mb-10">
+      <p class="text-white/80 text-base sm:text-lg md:text-xl max-w-2xl mx-auto mb-8 sm:mb-10">
         Not to explore — but to feel. Curated journeys that match your mood, from the peaks of the Himalayas to the shores of Lakshadweep.
       </p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a href="/destinations" class="bg-gold text-forest px-8 py-3.5 font-semibold rounded-full hover:bg-gold-light transition-colors text-lg">
+      <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
+        <a href="/destinations" class="bg-gold text-forest px-6 sm:px-8 py-3 sm:py-3.5 font-semibold rounded-full hover:bg-gold-light transition-colors text-base sm:text-lg w-full sm:w-auto text-center">
           Explore Destinations
         </a>
-        <a href="/contact" class="border-2 border-white/40 text-white px-8 py-3.5 font-semibold rounded-full hover:bg-white/10 transition-colors text-lg">
+        <a href="/contact" class="border-2 border-white/40 text-white px-6 sm:px-8 py-3 sm:py-3.5 font-semibold rounded-full hover:bg-white/10 transition-colors text-base sm:text-lg w-full sm:w-auto text-center">
           Plan Your Trip
         </a>
       </div>
     </div>
 
     <!-- Scroll indicator -->
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+    <div class="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 animate-bounce hidden sm:block">
       <svg class="w-6 h-6 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
       </svg>
@@ -62,13 +62,13 @@ const stats = [
   </section>
 
   <!-- Stats Bar -->
-  <section class="bg-forest py-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+  <section class="bg-forest py-6 sm:py-8">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center">
         {stats.map(stat => (
           <div>
-            <p class="font-heading text-3xl md:text-4xl font-bold text-gold">{stat.number}</p>
-            <p class="text-white/70 text-sm mt-1">{stat.label}</p>
+            <p class="font-heading text-2xl sm:text-3xl md:text-4xl font-bold text-gold">{stat.number}</p>
+            <p class="text-white/70 text-xs sm:text-sm mt-1">{stat.label}</p>
           </div>
         ))}
       </div>
@@ -76,14 +76,14 @@ const stats = [
   </section>
 
   <!-- Mood Categories -->
-  <section class="py-20 bg-forest-mist">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-12">
-        <p class="text-leaf font-medium tracking-wider uppercase text-sm mb-3">Choose Your Mood</p>
-        <h2 class="font-heading text-3xl md:text-4xl font-bold text-forest">How do you want to feel?</h2>
-        <p class="text-charcoal-light mt-3 max-w-xl mx-auto">Every journey begins with a mood. Pick yours and we'll curate the perfect experience.</p>
+  <section class="py-12 sm:py-20 bg-forest-mist">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="text-center mb-8 sm:mb-12">
+        <p class="text-leaf font-medium tracking-wider uppercase text-xs sm:text-sm mb-2 sm:mb-3">Choose Your Mood</p>
+        <h2 class="font-heading text-2xl sm:text-3xl md:text-4xl font-bold text-forest">How do you want to feel?</h2>
+        <p class="text-charcoal-light mt-2 sm:mt-3 max-w-xl mx-auto text-sm sm:text-base">Every journey begins with a mood. Pick yours and we'll curate the perfect experience.</p>
       </div>
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
         {categories.map(cat => (
           <CategoryCard
             name={cat.name}
@@ -97,19 +97,19 @@ const stats = [
   </section>
 
   <!-- Featured Trips -->
-  <section class="py-20 bg-cream">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-12">
-        <p class="text-leaf font-medium tracking-wider uppercase text-sm mb-3">Handpicked For You</p>
-        <h2 class="font-heading text-3xl md:text-4xl font-bold text-forest">Featured Experiences</h2>
+  <section class="py-12 sm:py-20 bg-cream">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="text-center mb-8 sm:mb-12">
+        <p class="text-leaf font-medium tracking-wider uppercase text-xs sm:text-sm mb-2 sm:mb-3">Handpicked For You</p>
+        <h2 class="font-heading text-2xl sm:text-3xl md:text-4xl font-bold text-forest">Featured Experiences</h2>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
         {featuredTrips.map(trip => (
           <TripCard trip={trip} />
         ))}
       </div>
-      <div class="text-center mt-12">
-        <a href="/destinations" class="inline-flex items-center gap-2 bg-forest text-white px-8 py-3.5 font-semibold rounded-full hover:bg-forest-light transition-colors">
+      <div class="text-center mt-8 sm:mt-12">
+        <a href="/destinations" class="inline-flex items-center gap-2 bg-forest text-white px-6 sm:px-8 py-3 sm:py-3.5 font-semibold rounded-full hover:bg-forest-light transition-colors">
           View All Destinations
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
         </a>
@@ -117,14 +117,14 @@ const stats = [
     </div>
   </section>
 
-  <!-- Testimonials — green tinted section -->
-  <section class="py-20 bg-forest-subtle">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-12">
-        <p class="text-leaf font-medium tracking-wider uppercase text-sm mb-3">Traveller Stories</p>
-        <h2 class="font-heading text-3xl md:text-4xl font-bold text-forest">What Our Travellers Say</h2>
+  <!-- Testimonials -->
+  <section class="py-12 sm:py-20 bg-forest-subtle">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="text-center mb-8 sm:mb-12">
+        <p class="text-leaf font-medium tracking-wider uppercase text-xs sm:text-sm mb-2 sm:mb-3">Traveller Stories</p>
+        <h2 class="font-heading text-2xl sm:text-3xl md:text-4xl font-bold text-forest">What Our Travellers Say</h2>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-8">
         {testimonials.map(t => (
           <TestimonialCard {...t} />
         ))}
@@ -132,18 +132,18 @@ const stats = [
     </div>
   </section>
 
-  <!-- CTA Section — green forest overlay -->
-  <section class="parallax-hero relative py-24" style="background-image: url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1920&h=800&fit=crop');">
+  <!-- CTA Section -->
+  <section class="parallax-hero relative py-16 sm:py-24" style="background-image: url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1920&h=800&fit=crop');">
     <div class="absolute inset-0 bg-forest/85"></div>
-    <div class="relative z-10 max-w-3xl mx-auto text-center px-4">
-      <h2 class="font-heading text-3xl md:text-5xl font-bold text-white mb-6">Ready to Experience Your Next Journey?</h2>
-      <p class="text-white/80 text-lg mb-8">Tell us your mood and we'll craft a journey you'll never forget. No cookie-cutter tours — just authentic experiences.</p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a href="https://wa.me/919876543210?text=Hi%20GP%20Travels!%20I'd%20like%20to%20plan%20a%20trip." target="_blank" rel="noopener noreferrer" class="bg-leaf text-white px-8 py-3.5 font-semibold rounded-full hover:bg-leaf-light transition-colors inline-flex items-center gap-2 justify-center">
+    <div class="relative z-10 max-w-3xl mx-auto text-center px-3 sm:px-4">
+      <h2 class="font-heading text-2xl sm:text-3xl md:text-5xl font-bold text-white mb-4 sm:mb-6">Ready to Experience Your Next Journey?</h2>
+      <p class="text-white/80 text-sm sm:text-lg mb-6 sm:mb-8">Tell us your mood and we'll craft a journey you'll never forget. No cookie-cutter tours — just authentic experiences.</p>
+      <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
+        <a href="https://wa.me/919876543210?text=Hi%20GP%20Travels!%20I'd%20like%20to%20plan%20a%20trip." target="_blank" rel="noopener noreferrer" class="bg-leaf text-white px-6 sm:px-8 py-3 sm:py-3.5 font-semibold rounded-full hover:bg-leaf-light transition-colors inline-flex items-center gap-2 justify-center w-full sm:w-auto">
           <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
           Chat on WhatsApp
         </a>
-        <a href="/contact" class="border-2 border-gold/60 text-gold px-8 py-3.5 font-semibold rounded-full hover:bg-gold/10 transition-colors">
+        <a href="/contact" class="border-2 border-gold/60 text-gold px-6 sm:px-8 py-3 sm:py-3.5 font-semibold rounded-full hover:bg-gold/10 transition-colors w-full sm:w-auto text-center">
           Send Enquiry
         </a>
       </div>

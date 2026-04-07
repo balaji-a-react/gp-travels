@@ -7,33 +7,33 @@ import { trips, categories } from '../data/trips';
 
 <BaseLayout title="Destinations – GP Travels" description="Explore all travel packages by GP Travels. Filter by mood — Festival, Trek, Spiritual, Adventure, Island, or Corporate retreats.">
   <!-- Hero -->
-  <section class="parallax-hero relative pt-32 pb-20" style="background-image: url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1920&h=600&fit=crop');">
+  <section class="parallax-hero relative pt-24 pb-12 sm:pt-32 sm:pb-20" style="background-image: url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1920&h=600&fit=crop');">
     <div class="absolute inset-0 bg-gradient-to-b from-forest/50 to-forest/80"></div>
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <p class="text-gold font-medium tracking-wider uppercase text-sm mb-3">Find Your Experience</p>
-      <h1 class="font-heading text-4xl md:text-5xl font-bold text-white mb-4">All Destinations</h1>
-      <p class="text-white/70 max-w-xl mx-auto">Browse our curated collection of mood-based travel experiences. Filter by how you want to feel.</p>
+    <div class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 text-center">
+      <p class="text-gold font-medium tracking-wider uppercase text-xs sm:text-sm mb-2 sm:mb-3">Find Your Experience</p>
+      <h1 class="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-3 sm:mb-4">All Destinations</h1>
+      <p class="text-white/70 max-w-xl mx-auto text-sm sm:text-base">Browse our curated collection of mood-based travel experiences. Filter by how you want to feel.</p>
     </div>
   </section>
 
   <!-- Filters + Grid -->
-  <section class="py-16 bg-cream">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section class="py-8 sm:py-16 bg-cream">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
       <!-- Mood Filters -->
-      <div class="flex flex-wrap gap-3 justify-center mb-12" id="mood-filters">
-        <button data-mood="all" class="mood-btn active bg-forest text-white px-5 py-2 rounded-full text-sm font-medium transition-all">
+      <div class="flex flex-wrap gap-2 sm:gap-3 justify-center mb-8 sm:mb-12" id="mood-filters">
+        <button data-mood="all" class="mood-btn active bg-forest text-white px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all min-h-[44px]">
           All Trips
         </button>
         {categories.map(cat => (
-          <button data-mood={cat.name} class="mood-btn bg-white text-charcoal px-5 py-2 rounded-full text-sm font-medium hover:bg-forest hover:text-white transition-all shadow-sm inline-flex items-center gap-1.5">
-            <Icon name={cat.icon} class="w-4 h-4" />
+          <button data-mood={cat.name} class="mood-btn bg-white text-charcoal px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium hover:bg-forest hover:text-white transition-all shadow-sm inline-flex items-center gap-1.5 min-h-[44px]">
+            <Icon name={cat.icon} class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             {cat.name}
           </button>
         ))}
       </div>
 
       <!-- Trip Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="trips-grid">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8" id="trips-grid">
         {trips.map(trip => (
           <div class="trip-item" data-mood={trip.moodFilter}>
             <TripCard trip={trip} />
@@ -55,7 +55,6 @@ import { trips, categories } from '../data/trips';
     const items = document.querySelectorAll('.trip-item');
     const noResults = document.getElementById('no-results');
 
-    // Check URL params for initial mood
     const urlParams = new URLSearchParams(window.location.search);
     const initialMood = urlParams.get('mood');
 
@@ -91,7 +90,6 @@ import { trips, categories } from '../data/trips';
       btn.addEventListener('click', () => {
         const mood = (btn as HTMLElement).dataset.mood || 'all';
         filterByMood(mood);
-        // Update URL without reload
         const url = new URL(window.location.href);
         if (mood === 'all') {
           url.searchParams.delete('mood');
@@ -102,7 +100,6 @@ import { trips, categories } from '../data/trips';
       });
     });
 
-    // Apply initial filter
     if (initialMood) {
       filterByMood(initialMood);
     }
